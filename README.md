@@ -63,3 +63,4 @@ Programacion 2/
 
 El proyecto incluye el informe técnico completo en formato PDF:
 * `Informe_Tecnico_Programacion2_Juan_Zuniga.pdf`: Detalle técnico de la arquitectura, diagramas, gestión de eventos y resolución de errores.
+# programacion2-evaluacion1
