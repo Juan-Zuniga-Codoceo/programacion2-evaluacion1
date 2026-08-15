@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>State 2 - Sin Propina</title>
+    <style>
+        * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; margin: 0; padding: 0; }
+        body { background-color: #ffffff; display: flex; justify-content: center; align-items: center; padding: 20px; }
+        .phone-frame { width: 360px; background-color: #000; border-radius: 36px; box-shadow: 0 20px 40px rgba(0,0,0,0.3); overflow: hidden; padding: 10px; }
+        .status-bar { height: 26px; background: #f9fafb; display: flex; justify-content: space-between; padding: 0 16px; font-size: 11px; font-weight: 600; color: #333; align-items: center; }
+        .app-screen { background-color: #f9fafb; padding: 16px; border-radius: 28px; }
+        .app-title { font-size: 20px; font-weight: 800; color: #1f2937; text-align: center; }
+        .app-subtitle { font-size: 12px; color: #6b7280; text-align: center; margin-bottom: 12px; }
+        .divider { height: 1px; background-color: #e5e7eb; margin: 10px 0; }
+        .dish-row { display: flex; align-items: center; margin: 10px 0; gap: 10px; }
+        .dish-img { width: 60px; height: 60px; border-radius: 10px; background-color: #e0e0e0; display: flex; justify-content: center; align-items: center; font-size: 24px; }
+        .dish-info { flex: 1; }
+        .dish-name { font-size: 14px; font-weight: 700; color: #111827; }
+        .dish-price { font-size: 12px; color: #4b5563; }
+        .quantity-input { width: 55px; height: 40px; border: 1.5px solid #d1d5db; border-radius: 8px; text-align: center; font-size: 15px; font-weight: 600; background: #fff; }
+        .switch-container { display: flex; justify-content: space-between; align-items: center; margin: 14px 0; }
+        .switch-label { font-size: 14px; font-weight: 600; color: #374151; }
+        .summary-card { background: #ffffff; border-radius: 14px; padding: 14px; border: 1px solid #f3f4f6; }
+        .summary-row { display: flex; justify-content: space-between; margin-bottom: 8px; font-size: 13px; color: #4b5563; }
+        .summary-row.total { margin-bottom: 0; padding-top: 8px; border-top: 1px solid #e5e7eb; font-size: 16px; font-weight: 800; color: #111827; }
+        .val-total-comida { font-weight: 700; color: #1f2937; }
+        .val-propina { font-weight: 700; color: #dc2626; }
+        .val-final { font-weight: 800; color: #059669; }
+    </style>
+</head>
+<body>
+    <div class="phone-frame">
+        <div class="status-bar"><span>13:48</span><span>LTE 100%</span></div>
+        <div class="app-screen">
+            <h1 class="app-title">Restaurante Chileno</h1>
+            <p class="app-subtitle">Selecciona tus platillos y cantidad</p>
+            <div class="divider"></div>
+            <div class="dish-row">
+                <div class="dish-img">🥧</div>
+                <div class="dish-info"><div class="dish-name">Pastel de Choclo</div><div class="dish-price">$12.000 c/u</div></div>
+                <input type="number" class="quantity-input" value="3" readonly>
+            </div>
+            <div class="divider"></div>
+            <div class="dish-row">
+                <div class="dish-img">🍲</div>
+                <div class="dish-info"><div class="dish-name">Cazuela de Vacuno</div><div class="dish-price">$10.000 c/u</div></div>
+                <input type="number" class="quantity-input" value="2" readonly>
+            </div>
+            <div class="divider"></div>
+            <div class="switch-container">
+                <span class="switch-label">Incluir propina sugerida (10%)</span>
+                <span style="color:#ef4444; font-weight:bold; font-size:13px;">[DESACTIVADA]</span>
+            </div>
+            <div class="summary-card">
+                <div class="summary-row"><span>Total Comida:</span><span class="val-total-comida">$56.000</span></div>
+                <div class="summary-row"><span>Monto Propina (10%):</span><span class="val-propina">$0</span></div>
+                <div class="summary-row total"><span>Total a Pagar:</span><span class="val-final">$56.000</span></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

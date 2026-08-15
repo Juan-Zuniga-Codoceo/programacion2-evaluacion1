@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Informe Técnico - Programación II - Juan Alfredo Zúñiga Codoceo</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 20mm 15mm 20mm 15mm;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            color: #1f2937;
+            line-height: 1.6;
+            font-size: 11pt;
+            background: #fff;
+        }
+
+        /* Portada / Encabezado académico */
+        .header-box {
+            border-bottom: 3px solid #2563eb;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        .header-title {
+            font-size: 20pt;
+            font-weight: bold;
+            color: #1e3a8a;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .header-subtitle {
+            font-size: 13pt;
+            color: #4b5563;
+            font-weight: 600;
+        }
+
+        .meta-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 12px 18px;
+            margin-bottom: 25px;
+            font-size: 10pt;
+        }
+
+        .meta-item {
+            margin-bottom: 4px;
+        }
+
+        .meta-label {
+            font-weight: bold;
+            color: #1e293b;
+        }
+
+        /* Secciones */
+        h2 {
+            font-size: 14pt;
+            color: #1e3a8a;
+            border-left: 4px solid #2563eb;
+            padding-left: 10px;
+            margin-top: 22px;
+            margin-bottom: 12px;
+            page-break-after: avoid;
+        }
+
+        h3 {
+            font-size: 11pt;
+            color: #0f172a;
+            margin-top: 14px;
+            margin-bottom: 6px;
+            page-break-after: avoid;
+        }
+
+        p {
+            margin-bottom: 10px;
+            text-align: justify;
+        }
+
+        ul {
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+
+        li {
+            margin-bottom: 4px;
+        }
+
+        /* Código Fuente */
+        pre {
+            background-color: #0f172a;
+            color: #f8fafc;
+            padding: 12px;
+            border-radius: 6px;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 8.5pt;
+            overflow-x: auto;
+            margin: 10px 0 15px 0;
+            page-break-inside: avoid;
+            line-height: 1.4;
+        }
+
+        code {
+            font-family: 'Courier New', Courier, monospace;
+            background-color: #f1f5f9;
+            color: #0f172a;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-size: 9.5pt;
+        }
+
+        pre code {
+            background-color: transparent;
+            color: inherit;
+            padding: 0;
+        }
+
+        /* Tablas */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 10pt;
+            page-break-inside: avoid;
+        }
+
+        th, td {
+            border: 1px solid #cbd5e1;
+            padding: 8px 12px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f1f5f9;
+            color: #0f172a;
+            font-weight: bold;
+        }
+
+        /* Imágenes de Evidencia */
+        .evidence-container {
+            display: flex;
+            justify-content: space-around;
+            gap: 20px;
+            margin: 20px 0;
+            page-break-inside: avoid;
+        }
+
+        .evidence-box {
+            flex: 1;
+            text-align: center;
+            background: #f8fafc;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px;
+        }
+
+        .evidence-box img {
+            max-width: 100%;
+            max-height: 380px;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .evidence-caption {
+            font-size: 9pt;
+            font-weight: bold;
+            color: #475569;
+            margin-top: 8px;
+        }
+
+        /* Cuadro de depuración / error */
+        .callout-error {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 10px 14px;
+            margin: 12px 0;
+            font-size: 9.5pt;
+            border-radius: 0 6px 6px 0;
+        }
+
+        .page-break {
+            page-break-before: always;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Encabezado de la Entregable -->
+    <div class="header-box">
+        <div class="header-title">Informe Técnico de Proyecto Final</div>
+        <div class="header-subtitle">Aplicación de Restaurante Android en Kotlin</div>
+    </div>
+
+    <!-- Ficha de Metadatos -->
+    <div class="meta-grid">
+        <div class="meta-item"><span class="meta-label">Estudiante:</span> Juan Alfredo Zúñiga Codoceo</div>
+        <div class="meta-item"><span class="meta-label">Asignatura:</span> Programación II</div>
+        <div class="meta-item"><span class="meta-label">Plataforma:</span> Android SDK (API Level 24+)</div>
+        <div class="meta-item"><span class="meta-label">Lenguaje:</span> Kotlin</div>
+        <div class="meta-item"><span class="meta-label">Arquitectura:</span> Modelo-Vista-Controlador (MVC)</div>
+        <div class="meta-item"><span class="meta-label">Fecha de Entrega:</span> 15 de Agosto de 2026</div>
+    </div>
+
+    <!-- SECCIÓN 1 -->
+    <h2>1. Construcción de las Clases Modelo (POO)</h2>
+    <p>
+        Para resolver la lógica de negocio del restaurante, se diseñó la capa de modelo aplicando estrictamente los principios de la 
+        <strong>Programación Orientada a Objetos (POO)</strong>. Las clases fueron organizadas en un paquete independiente llamado <code>com.restaurante.modelo</code>.
+    </p>
+
+    <h3>1.1 <code>ItemMenu.kt</code> — Abstracción e Inmutabilidad</h3>
+    <p>Representa un platillo individual del menú mediante una <code>data class</code> en Kotlin:</p>
+<pre><code>package com.restaurante.modelo
+
+data class ItemMenu(
+    val nombre: String,
+    val precio: Int
+)</code></pre>
+    <ul>
+        <li><strong>Principio POO:</strong> Abstracción de datos e Inmutabilidad (uso de <code>val</code> para asegurar la consistencia del objeto).</li>
+        <li><strong>Ventaja en Kotlin:</strong> Proporciona soporte nativo para <code>toString()</code>, <code>equals()</code>, <code>hashCode()</code> y <code>copy()</code>.</li>
+    </ul>
+
+    <h3>1.2 <code>ItemMesa.kt</code> — Composición y Subtotales</h3>
+    <p>Asocia un producto del menú con la cantidad ordenada por el cliente:</p>
+<pre><code>package com.restaurante.modelo
+
+class ItemMesa(
+    val itemMenu: ItemMenu,
+    var cantidad: Int
+) {
+    fun calcularSubtotal(): Int {
+        return itemMenu.precio * cantidad
+    }
+}</code></pre>
+    <ul>
+        <li><strong>Principio POO:</strong> <strong>Composición</strong> ("un ítem de mesa <em>tiene un</em> ítem de menú").</li>
+        <li><strong>Fórmula Matemática:</strong> $\text{Subtotal} = \text{precio\_unitario} \times \text{cantidad}$.</li>
+    </ul>
+
+    <h3>1.3 <code>CuentaMesa.kt</code> — Agregación y Reglas de Negocio</h3>
+    <p>Gestiona la lista global de consumos y calcula la propina del 10%:</p>
+<pre><code>package com.restaurante.modelo
+
+class CuentaMesa(
+    val items: MutableList&lt;ItemMesa&gt; = mutableListOf(),
+    var aceptaPropina: Boolean = true
+) {
+    fun agregarItem(item: ItemMesa) = items.add(item)
+
+    fun calcularTotalSinPropina(): Int {
+        return items.sumOf { it.calcularSubtotal() }
+    }
+
+    fun calcularPropina(): Int {
+        if (!aceptaPropina) return 0
+        return (calcularTotalSinPropina() * 0.10).toInt()
+    }
+
+    fun calcularTotalConPropina(): Int {
+        return calcularTotalSinPropina() + calcularPropina()
+    }
+}</code></pre>
+
+    <div class="page-break"></div>
+
+    <!-- SECCIÓN 2 -->
+    <h2>2. Construcción de la Pantalla con <code>ConstraintLayout</code></h2>
+    <p>
+        La interfaz gráfica de la aplicación fue declarada en XML (<code>res/layout/activity_main.xml</code>) utilizando <code>ConstraintLayout</code> como vista raíz para garantizar una jerarquía plana sin anidamientos complejos.
+    </p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Elemento XML</th>
+                <th>ID Asignado</th>
+                <th>Descripción y Restricciones Principales</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td><code>ImageView</code></td>
+                <td><code>ivPastelChoclo</code>, <code>ivCazuela</code></td>
+                <td>Fotos referenciales con <code>scaleType="centerCrop"</code> alineadas al borde izquierdo.</td>
+            </tr>
+            <tr>
+                <td><code>TextView</code></td>
+                <td><code>tvNombrePastelChoclo</code>, <code>tvNombreCazuela</code></td>
+                <td>Despliega el nombre y precio unitario ($12.000 y $10.000).</td>
+            </tr>
+            <tr>
+                <td><code>EditText</code></td>
+                <td><code>etCantidadPastel</code>, <code>etCantidadCazuela</code></td>
+                <td>Entrada numérica (<code>inputType="number"</code>) alineada a la derecha de la pantalla.</td>
+            </tr>
+            <tr>
+                <td><code>Switch</code></td>
+                <td><code>swPropina</code></td>
+                <td>Control para activar o desactivar la propina del 10%.</td>
+            </tr>
+            <tr>
+                <td><code>TextView</code> (Totales)</td>
+                <td><code>tvTotalComida</code>, <code>tvMontoPropina</code>, <code>tvTotalFinal</code></td>
+                <td>Vistas dentro de un contenedor en la parte inferior para mostrar el resumen contable.</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- SECCIÓN 3 -->
+    <h2>3. Construcción de la Activity e Integración con el Modelo</h2>
+    <p>
+        La clase <code>MainActivity.kt</code> actúa como la capa <strong>Controladora (MVC)</strong>. Instancia los objetos del modelo y enlaza las vistas visuales por ID mediante <code>findViewById()</code>.
+    </p>
+<pre><code>package com.restaurante
+
+class MainActivity : AppCompatActivity() {
+
+    private val productoPastelChoclo = ItemMenu("Pastel de Choclo", 12000)
+    private val productoCazuela = ItemMenu("Cazuela de Vacuno", 10000)
+
+    private val consumoPastelChoclo = ItemMesa(productoPastelChoclo, 0)
+    private val consumoCazuela = ItemMesa(productoCazuela, 0)
+
+    private val cuentaMesa = CuentaMesa(
+        items = mutableListOf(consumoPastelChoclo, consumoCazuela),
+        aceptaPropina = true
+    )
+    ...
+}</code></pre>
+
+    <!-- SECCIÓN 4 -->
+    <h2>4. Gestión de Eventos Reactivos</h2>
+    <p>
+        Para actualizar la pantalla en tiempo real al escribir o alternar el switch, se configuraron escuchadores de eventos reactivos:
+    </p>
+    <ul>
+        <li><strong><code>addTextChangedListener</code>:</strong> Escucha los cambios de texto en los <code>EditText</code> y actualiza la propiedad <code>cantidad</code> en el objeto <code>ItemMesa</code>.</li>
+        <li><strong><code>setOnCheckedChangeListener</code>:</strong> Escucha los cambios del <code>Switch</code> de propina y actualiza <code>cuentaMesa.aceptaPropina</code>.</li>
+        <li><strong>Refresco Inmediato:</strong> Cada evento invoca <code>actualizarTotalesEnPantalla()</code> que re-calcula los valores y los formatea con <code>NumberFormat.getCurrencyInstance(Locale("es", "CL"))</code>.</li>
+    </ul>
+
+    <div class="page-break"></div>
+
+    <!-- SECCIÓN 5 -->
+    <h2>5. Evidencia de la Solución Funcionando</h2>
+    <p>
+        Se realizó la ejecución completa de la aplicación simulando pedidos y comprobando la reactividad inmediata de la interfaz ante distintos escenarios de uso:
+    </p>
+
+    <div class="evidence-container">
+        <div class="evidence-box">
+            <img src="evidencia_propina_activa.png" alt="Escenario 1: Propina Activa">
+            <div class="evidence-caption">Escenario 1: 2 Pasteles de Choclo + 1 Cazuela (Propina 10% ACTIVADA)<br>Total Comida: $34.000 | Propina: $3.400 | Total Final: $37.400</div>
+        </div>
+        <div class="evidence-box">
+            <img src="evidencia_propina_desactivada.png" alt="Escenario 2: Propina Desactivada">
+            <div class="evidence-caption">Escenario 2: 3 Pasteles de Choclo + 2 Cazuelas (Propina DESACTIVADA)<br>Total Comida: $56.000 | Propina: $0 | Total Final: $56.000</div>
+        </div>
+    </div>
+
+    <!-- SECCIÓN 6 -->
+    <h2>6. Desafíos Encontrados y Soluciones Implementadas</h2>
+
+    <h3>6.1 Desafío 1: Cierre Forzado de la App al Borrar Cantidad (<code>NumberFormatException</code>)</h3>
+    <p>
+        <strong>Problema:</strong> Al borrar el contenido de un campo <code>EditText</code>, el método <code>toString().toInt()</code> intentaba parsear una cadena vacía (<code>""</code>), provocando un choque inmediato de la aplicación.
+    </p>
+    <p>
+        <strong>Solución:</strong> Se utilizó el método nulo-seguro de Kotlin <code>toIntOrNull()</code> junto con el operador Elvis (<code>?:</code>):
+    </p>
+<pre><code>val nuevaCantidad = editable.toString().toIntOrNull() ?: 0</code></pre>
+
+    <h3>6.2 Desafío 2: Formateo de Moneda Local en Pesos Chilenos (CLP)</h3>
+    <p>
+        <strong>Problema:</strong> Mostrar números enteros crudos (ej. <code>34000</code>) dificulta la lectura del usuario al no incluir puntos divisores de miles.
+    </p>
+    <p>
+        <strong>Solución:</strong> Se empleó la clase nativa <code>NumberFormat</code> configurada con el Locale chileno:
+    </p>
+<pre><code>private val formateadorMoneda = NumberFormat.getCurrencyInstance(Locale("es", "CL"))
+textoTotalFinal.text = formateadorMoneda.format(totalDefinitivo) // Resultado: $37.400</code></pre>
+
+    <h3>6.3 Subsección de Depuración y Análisis de Errores</h3>
+    <p>
+        Durante las pruebas de entrada de datos se analizó el trazado de la excepción generada en Logcat antes de aplicar la solución segura:
+    </p>
+    <div class="callout-error">
+        <strong>Trazado de Excepción Registrado en Logcat:</strong>
+<pre style="background: transparent; color: #7f1d1d; padding:0; margin:4px 0 0 0;">java.lang.NumberFormatException: For input string: ""
+    at java.lang.Integer.parseInt(Integer.java:660)
+    at com.restaurante.MainActivity$configurarListenersReactivos$1.afterTextChanged(MainActivity.kt:92)</pre>
+    </div>
+
+    <h3>6.4 Investigación y Fuentes de Consulta</h3>
+    <p>
+        Para resolver este comportamiento de manera óptima, se investigó en las siguientes fuentes de referencia técnica:
+    </p>
+    <ul>
+        <li><strong>Documentación Oficial de Kotlin:</strong> Se revisó la guía de <em>Type Casts & Conversions</em>, identificando que <code>toIntOrNull()</code> previene la propagación de excepciones en el hilo principal de la UI (UI Thread).</li>
+        <li><strong>Android Developers Reference:</strong> Se consultó la especificación de <code>TextWatcher.afterTextChanged</code> para garantizar que la actualización del modelo sea consistente y segura.</li>
+    </ul>
+
+</body>
+</html>

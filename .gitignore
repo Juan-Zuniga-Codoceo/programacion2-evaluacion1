@@ -1,0 +1,13 @@
+# Android Studio y Gradle - Archivos Excluidos de Git
+*.iml
+.gradle
+/local.properties
+/.idea/
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+*.apk
+*.aab
